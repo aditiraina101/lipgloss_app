@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOSS GIRL ✨ The Ultimate Lip Gloss Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--hot-pink:#FF2D78;--bubblegum:#FF6BB3;--blush:#FFB3D1;--lilac:#D4A8FF;--gold:#FFD700;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#0a0008;font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+#cursor{width:18px;height:18px;background:radial-gradient(circle,#FF2D78,#FF6BB3);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:screen;box-shadow:0 0 20px #FF2D78,0 0 40px #FF6BB3;transition:transform .3s,background .3s;}
+#cursor-trail{width:38px;height:38px;border:1.5px solid rgba(255,107,179,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.sparkle{position:fixed;pointer-events:none;z-index:99997;animation:sparkle-burst .7s ease forwards;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 50%,rgba(255,45,120,.22) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(212,168,255,.18) 0%,transparent 50%),#0a0008;}
+.hero-content{text-align:center;z-index:10;position:relative;padding:2rem;}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--bubblegum);margin-bottom:1.5rem;animation:fadeUp 1s ease both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(4rem,12vw,9rem);font-weight:900;line-height:.9;margin-bottom:1.5rem;}
+.shimmer-text{background:linear-gradient(135deg,#FF2D78,#FF6BB3,#FFD700,#D4A8FF,#FF2D78);background-size:400%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer-move 4s linear infinite,fadeUp 1s .2s ease both;}
+.outline-text{-webkit-text-stroke:2px rgba(255,107,179,.6);color:transparent;display:block;animation:fadeUp 1s .3s ease both;}
+.hero-sub{font-size:1.05rem;color:rgba(255,179,209,.8);margin-bottom:2.5rem;font-weight:300;animation:fadeUp 1s .5s ease both;}
+.hero-cta{display:inline-block;padding:1rem 3rem;background:linear-gradient(135deg,#FF2D78,#FF6BB3);color:#fff;font-weight:700;font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:50px;box-shadow:0 0 30px rgba(255,45,120,.5);transition:transform .3s,box-shadow .3s;animation:fadeUp 1s .7s ease both,pulse-glow 3s 2s ease-in-out infinite;}
+.hero-cta:hover{transform:scale(1.05) translateY(-3px);box-shadow:0 0 50px rgba(255,45,120,.8);}
+.g-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,107,179,.18);animation:spin-slow 20s linear infinite;pointer-events:none;}
+
+/* FLOATING GLOSSES */
+.floating-glosses{position:absolute;inset:0;pointer-events:none;z-index:5;}
+.float-gloss{position:absolute;cursor:pointer!important;pointer-events:all;transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .4s;filter:drop-shadow(0 20px 40px rgba(255,45,120,.4));}
+.float-gloss:hover{transform:scale(1.2) rotate(-8deg) translateY(-18px)!important;filter:drop-shadow(0 30px 60px rgba(255,45,120,.85));z-index:20;}
+.float-gloss img{width:100%;height:100%;object-fit:contain;border-radius:10px;}
+
+/* MARQUEE */
+.marquee-section{padding:2.5rem 0;overflow:hidden;border-top:1px solid rgba(255,107,179,.15);border-bottom:1px solid rgba(255,107,179,.15);position:relative;z-index:1;}
+.marquee-track{display:flex;animation:marquee 24s linear infinite;white-space:nowrap;gap:3rem;}
+.marquee-item{display:flex;align-items:center;gap:1rem;font-family:'Playfair Display',serif;font-size:1.3rem;color:rgba(255,107,179,.5);font-style:italic;flex-shrink:0;}
+.marquee-dot{width:8px;height:8px;background:var(--hot-pink);border-radius:50%;flex-shrink:0;}
+
+/* SECTION */
+.section-wrap{padding:6rem 2rem;position:relative;z-index:1;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4.5rem);font-weight:900;text-align:center;margin-bottom:.75rem;background:linear-gradient(135deg,#FF2D78,#FFB3D1,#D4A8FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{color:rgba(255,179,209,.65);text-align:center;margin-bottom:3.5rem;font-size:.95rem;}
+
+/* BRAND LOGO STRIP */
+.brand-strip{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;align-items:center;max-width:900px;margin:0 auto;}
+.brand-pill{padding:.55rem 1.3rem;border:1px solid rgba(255,107,179,.25);border-radius:30px;font-size:.78rem;font-weight:700;color:rgba(255,179,209,.65);letter-spacing:.05em;transition:all .3s;cursor:default;}
+.brand-pill:hover{border-color:rgba(255,107,179,.6);color:#fff;background:rgba(255,45,120,.1);transform:translateY(-2px);}
+
+/* BRAND SHELF */
+.brand-shelf{display:flex;flex-wrap:wrap;gap:1.8rem;justify-content:center;max-width:1120px;margin:0 auto;}
+.brand-card{width:175px;position:relative;cursor:pointer;transition:all .45s cubic-bezier(.34,1.56,.64,1);}
+.brand-card:hover{transform:translateY(-22px) scale(1.06);}
+.brand-glass{border-radius:22px;overflow:hidden;height:226px;background:rgba(255,45,120,.04);border:1px solid rgba(255,107,179,.2);position:relative;transition:box-shadow .4s;box-shadow:0 14px 40px rgba(255,45,120,.2);}
+.brand-card:hover .brand-glass{box-shadow:0 30px 70px rgba(255,45,120,.5),0 0 0 1px rgba(255,107,179,.5);}
+.brand-glass img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.brand-card:hover .brand-glass img{transform:scale(1.08);}
+.brand-shine{position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none;}
+.brand-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#FF2D78,#FF6BB3);color:#fff;font-size:.58rem;font-weight:700;letter-spacing:.07em;padding:3px 9px;border-radius:12px;text-transform:uppercase;box-shadow:0 4px 14px rgba(255,45,120,.4);}
+.brand-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;text-align:center;margin-top:10px;line-height:1.2;}
+.brand-product{font-size:.72rem;color:var(--blush);text-align:center;margin-top:3px;opacity:.8;}
+.brand-price{font-size:.78rem;font-weight:700;color:var(--gold);text-align:center;margin-top:5px;}
+.brand-dots{display:flex;justify-content:center;gap:5px;margin-top:7px;}
+.bdot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.28);}
+
+/* POPUP */
+.gloss-popup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(10,0,8,.88);backdrop-filter:blur(20px);}
+.gloss-popup.show{display:flex;}
+.popup-inner{background:linear-gradient(135deg,rgba(255,45,120,.12),rgba(212,168,255,.08));border:1px solid rgba(255,107,179,.35);border-radius:28px;padding:2.5rem;max-width:680px;width:92%;position:relative;display:flex;gap:2.5rem;align-items:flex-start;box-shadow:0 0 80px rgba(255,45,120,.3);animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+.popup-close{position:absolute;top:1.2rem;right:1.2rem;width:34px;height:34px;border:1px solid rgba(255,107,179,.5);border-radius:50%;background:transparent;color:var(--blush);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.popup-close:hover{background:var(--hot-pink);color:#fff;transform:rotate(90deg);}
+.popup-left{flex-shrink:0;width:185px;}
+.popup-prod-img{width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(255,45,120,.4);animation:floatAnim 3s ease-in-out infinite;}
+.popup-girl-box{margin-top:12px;border-radius:14px;overflow:hidden;height:118px;border:1px solid rgba(255,107,179,.3);position:relative;}
+.popup-girl-box img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.popup-girl-tag{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);background:rgba(255,45,120,.85);color:#fff;font-size:.6rem;letter-spacing:.1em;padding:3px 10px;border-radius:10px;white-space:nowrap;font-weight:700;text-transform:uppercase;}
+.popup-right{flex:1;}
+.popup-badge{display:inline-block;padding:4px 14px;background:linear-gradient(135deg,#FF2D78,#FF6BB3);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;margin-bottom:.3rem;}
+.popup-brand{display:inline-block;padding:3px 10px;border:1px solid rgba(255,107,179,.4);color:var(--blush);font-size:.64rem;letter-spacing:.07em;border-radius:10px;margin-left:6px;margin-bottom:.8rem;}
+.popup-name{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:.4rem;}
+.popup-price-row{display:flex;align-items:center;gap:1rem;margin-bottom:.7rem;}
+.popup-price{font-size:1.3rem;font-weight:700;color:var(--gold);}
+.popup-rating{font-size:.78rem;color:var(--blush);}
+.popup-desc{color:rgba(255,179,209,.85);font-size:.86rem;line-height:1.75;margin-bottom:1.1rem;}
+.popup-shades{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.popup-shade{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .2s,border-color .2s;box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.popup-shade:hover,.popup-shade.active{transform:scale(1.25);border-color:#fff;}
+.popup-where{font-size:.7rem;color:rgba(255,179,209,.55);margin-bottom:1rem;}
+.popup-where span{color:var(--bubblegum);}
+.popup-btn{display:inline-block;padding:.75rem 2rem;background:linear-gradient(135deg,#FF2D78,#FF6BB3);color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:30px;cursor:pointer;box-shadow:0 0 30px rgba(255,45,120,.4);transition:transform .3s,box-shadow .3s;}
+.popup-btn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,45,120,.7);}
+
+/* SHADES GALLERY */
+.shades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1.2rem;max-width:950px;margin:0 auto;}
+.shade-card{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;}
+.shade-card:hover{transform:translateY(-14px) scale(1.03) rotate(-1deg);box-shadow:0 30px 80px rgba(255,45,120,.45);}
+.shade-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.shade-card:hover img{transform:scale(1.09);}
+.shade-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,0,8,.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;opacity:0;transition:opacity .3s;}
+.shade-card:hover .shade-overlay{opacity:1;}
+.shade-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;}
+.shade-brand{font-size:.7rem;color:var(--blush);margin-top:2px;}
+.shade-ribbon{position:absolute;top:12px;right:-6px;background:linear-gradient(135deg,#FF2D78,#FF6BB3);color:#fff;font-size:.58rem;font-weight:700;letter-spacing:.07em;padding:3px 14px 3px 10px;border-radius:4px 0 0 4px;text-transform:uppercase;box-shadow:0 4px 12px rgba(255,45,120,.4);}
+
+/* TRY ON */
+.tryon-wrap{width:100%;max-width:680px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,107,179,.3);box-shadow:0 0 80px rgba(255,45,120,.2);position:relative;margin:0 auto;}
+.tryon-wrap img{width:100%;height:400px;object-fit:cover;object-position:top center;display:block;transition:opacity .5s,transform .5s;}
+.tryon-label{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);background:rgba(255,45,120,.88);color:#fff;padding:.7rem 2rem;border-radius:30px;font-weight:700;font-size:.85rem;white-space:nowrap;backdrop-filter:blur(10px);animation:pulse-glow 2s ease-in-out infinite;text-align:center;}
+.color-row{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;justify-content:center;}
+.c-opt{width:48px;height:48px;border-radius:50%;cursor:pointer;transition:transform .3s,box-shadow .3s;border:3px solid transparent;position:relative;}
+.c-opt:hover,.c-opt.picked{transform:scale(1.2);border-color:#fff;box-shadow:0 0 20px rgba(255,45,120,.6);}
+.c-opt-label{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.55rem;color:var(--blush);white-space:nowrap;opacity:0;transition:opacity .2s;}
+.c-opt:hover .c-opt-label{opacity:1;}
+
+/* REVIEWS */
+.vibes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;max-width:900px;margin:0 auto;}
+.vibe-card{background:rgba(255,45,120,.05);border:1px solid rgba(255,107,179,.18);border-radius:22px;padding:1.7rem;transition:all .4s;position:relative;overflow:hidden;}
+.vibe-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#FF2D78,#D4A8FF,transparent);opacity:0;transition:opacity .4s;}
+.vibe-card:hover::before{opacity:1;}
+.vibe-card:hover{transform:translateY(-6px);border-color:rgba(255,107,179,.4);box-shadow:0 20px 60px rgba(255,45,120,.15);}
+.vibe-stars{color:#FFD700;font-size:.9rem;margin-bottom:.75rem;letter-spacing:2px;}
+.vibe-text{color:rgba(255,179,209,.9);line-height:1.7;font-size:.86rem;margin-bottom:1.3rem;font-style:italic;}
+.vibe-author{display:flex;align-items:center;gap:.7rem;}
+.vibe-avatar{width:35px;height:35px;border-radius:50%;border:2px solid rgba(255,107,179,.4);background:rgba(255,45,120,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.vibe-name{font-weight:600;color:#fff;font-size:.81rem;}
+.vibe-handle{font-size:.7rem;color:var(--bubblegum);}
+.verified{font-size:.58rem;color:#4ade80;margin-left:3px;}
+
+footer{text-align:center;padding:4rem 2rem;border-top:1px solid rgba(255,107,179,.15);position:relative;z-index:1;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;font-style:italic;background:linear-gradient(135deg,#FF2D78,#FFB3D1,#D4A8FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem;}
+footer p{color:rgba(255,107,179,.35);font-size:.8rem;}
+
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer-move{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 30px rgba(255,45,120,.4)}50%{box-shadow:0 0 60px rgba(255,45,120,.8)}}
+@keyframes floatAnim{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes popIn{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes sparkle-burst{0%{transform:scale(0) rotate(0deg);opacity:1}50%{transform:scale(1.6) rotate(180deg);opacity:1}100%{transform:scale(.4) rotate(360deg) translateY(-40px);opacity:0}}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-28px) rotate(-5deg)}}
+@keyframes float2{0%,100%{transform:translateY(-10px) rotate(-8deg)}50%{transform:translateY(16px) rotate(8deg)}}
+@keyframes float3{0%,100%{transform:translateY(5px) rotate(3deg)}50%{transform:translateY(-22px) rotate(-3deg)}}
+@keyframes float4{0%,100%{transform:translateY(-5px) rotate(-6deg)}50%{transform:translateY(20px) rotate(6deg)}}
+@keyframes float5{0%,100%{transform:translateY(8px) rotate(10deg)}50%{transform:translateY(-18px) rotate(-10deg)}}
+@keyframes spin-slow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+@media(max-width:600px){.popup-inner{flex-direction:column;gap:1.5rem;}.popup-left{width:100%;display:flex;gap:1rem;align-items:flex-start;}.popup-prod-img{width:110px;flex-shrink:0;}.popup-girl-box{flex:1;}}
+</style>
+</head>
+<body>
+<!-- PORTAL INTRO -->
+<div id="portal" style="display:none;position:fixed;inset:0;z-index:999999;background:#0a0008;overflow:hidden;">
+  <canvas id="portalCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  <div id="portalText" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;pointer-events:none;padding:2rem;text-align:center;">
+    <div id="pt1" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,5rem);font-weight:900;font-style:italic;opacity:0;transform:scale(.4) rotate(-10deg);transition:all .6s cubic-bezier(.34,1.56,.64,1);background:linear-gradient(135deg,#FF2D78,#FFD700,#D4A8FF,#FF6BB3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:300%;line-height:1.1;">WELCOME TO YOUR</div>
+    <div id="pt2" style="font-family:'Playfair Display',serif;font-size:clamp(3rem,12vw,9rem);font-weight:900;opacity:0;transform:translateY(60px) scale(.6);transition:all .7s .3s cubic-bezier(.34,1.56,.64,1);color:#fff;letter-spacing:-.02em;line-height:.9;-webkit-text-stroke:2px #FF2D78;">GLOSS ERA</div>
+    <div id="pt3" style="font-size:clamp(.85rem,2.5vw,1.4rem);color:rgba(255,179,209,.9);opacity:0;transform:translateY(30px);transition:all .5s .6s ease;margin-top:1.5rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;">💋 She's that girl. She's YOU. 💋</div>
+    <div id="pt4" style="margin-top:2.5rem;opacity:0;transition:opacity .5s 1.2s ease;"><div style="width:60px;height:4px;background:linear-gradient(90deg,#FF2D78,#D4A8FF,#FF2D78);border-radius:2px;background-size:300%;"></div></div>
+  </div>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1631214524020-3c69f3e0c3b9?w=200&q=85" style="position:absolute;width:120px;border-radius:14px;opacity:0;pointer-events:none;"/>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1586495777744-4e6232bf0bea?w=200&q=85" style="position:absolute;width:100px;border-radius:14px;opacity:0;pointer-events:none;"/>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1599733589118-b7b3f8de7e9c?w=200&q=85" style="position:absolute;width:110px;border-radius:14px;opacity:0;pointer-events:none;"/>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=200&q=85" style="position:absolute;width:95px;border-radius:14px;opacity:0;pointer-events:none;"/>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=200&q=85" style="position:absolute;width:115px;border-radius:14px;opacity:0;pointer-events:none;"/>
+  <img class="portal-gloss" src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=200&q=85" style="position:absolute;width:90px;border-radius:14px;opacity:0;pointer-events:none;"/>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- POPUP -->
+<div class="gloss-popup" id="glossPopup">
+  <div class="popup-inner">
+    <button class="popup-close" id="popupClose">✕</button>
+    <div class="popup-left">
+      <img class="popup-prod-img" id="popupImg" src="" alt="" />
+      <div class="popup-girl-box">
+        <img id="popupGirl" src="" alt="" />
+        <div class="popup-girl-tag">✨ Wearing this gloss</div>
+      </div>
+    </div>
+    <div class="popup-right">
+      <div style="margin-bottom:.8rem;">
+        <span class="popup-badge" id="popupBadge"></span>
+        <span class="popup-brand" id="popupBrand"></span>
+      </div>
+      <div class="popup-name" id="popupName"></div>
+      <div class="popup-price-row">
+        <div class="popup-price" id="popupPrice"></div>
+        <div class="popup-rating" id="popupRating"></div>
+      </div>
+      <div class="popup-desc" id="popupDesc"></div>
+      <div class="popup-shades" id="popupShades"></div>
+      <div class="popup-where">Find it on: <span id="popupWhere"></span></div>
+      <button class="popup-btn" onclick="closePopup()">Add to Glam Bag 💋</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="g-ring" style="width:580px;height:580px;top:50%;left:50%;"></div>
+  <div class="g-ring" style="width:860px;height:860px;top:50%;left:50%;animation-direction:reverse;animation-duration:32s;opacity:.4;"></div>
+  <div class="floating-glosses">
+    <div class="float-gloss" style="left:5%;top:18%;width:95px;animation:float1 6s ease-in-out infinite;" onclick="openPopup(0)"><img src="https://images.unsplash.com/photo-1631214524020-3c69f3e0c3b9?w=250&q=85" alt="Fenty"/></div>
+    <div class="float-gloss" style="right:7%;top:12%;width:82px;animation:float2 7s ease-in-out infinite;" onclick="openPopup(2)"><img src="https://images.unsplash.com/photo-1586495777744-4e6232bf0bea?w=250&q=85" alt="Dior"/></div>
+    <div class="float-gloss" style="left:2%;bottom:22%;width:78px;animation:float3 5s ease-in-out infinite;" onclick="openPopup(4)"><img src="https://images.unsplash.com/photo-1599733589118-b7b3f8de7e9c?w=250&q=85" alt="NYX"/></div>
+    <div class="float-gloss" style="right:4%;bottom:18%;width:88px;animation:float4 8s ease-in-out infinite;" onclick="openPopup(1)"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=250&q=85" alt="Charlotte"/></div>
+    <div class="float-gloss" style="left:50%;top:7%;width:72px;transform:translateX(-50%);animation:float5 5.5s ease-in-out infinite;" onclick="openPopup(3)"><img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=250&q=85" alt="Rhode"/></div>
+    <div class="float-gloss" style="left:18%;bottom:10%;width:68px;animation:float2 6.5s ease-in-out infinite;" onclick="openPopup(5)"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=250&q=85" alt="Glossier"/></div>
+    <div class="float-gloss" style="right:18%;top:30%;width:62px;animation:float3 7.5s ease-in-out infinite;" onclick="openPopup(6)"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=250&q=85" alt="Maybelline"/></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Fenty · Dior · Charlotte Tilbury · Rhode · Glossier · NYX · Maybelline ✦</p>
+    <h1 class="hero-title">
+      <span class="shimmer-text">GLOSS</span>
+      <span class="outline-text">GIRL</span>
+    </h1>
+    <p class="hero-sub">Touch the tubes. See the magic. Shop the world's best glosses. 💋</p>
+    <a href="#brands" class="hero-cta" id="enterBtn" onclick="triggerPortal(event)">Enter the Gloss World ✨</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Fenty Gloss Bomb</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dior Lip Glow Oil</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Charlotte Tilbury Collagen Lip Bath</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Rhode Peptide Lip Treatment</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NYX Butter Gloss</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Glossier Lip Gloss</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Maybelline Lifter Gloss · 40k Reviews</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Summer Fridays Lip Butter</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NARS Afterglow Shine</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fenty Gloss Bomb</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dior Lip Glow Oil</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Charlotte Tilbury Collagen Lip Bath</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Rhode Peptide Lip Treatment</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NYX Butter Gloss</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Glossier Lip Gloss</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Maybelline Lifter Gloss · 40k Reviews</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Summer Fridays Lip Butter</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NARS Afterglow Shine</span>
+  </div>
+</div>
+
+<!-- BRAND LOGOS -->
+<section class="section-wrap" style="padding-top:4rem;padding-bottom:3rem;">
+  <h2 class="section-title reveal">Top Brands, All in One Place 💄</h2>
+  <p class="section-sub reveal">From luxury Sephora picks to Amazon & Flipkart budget queens — we got it all</p>
+  <div class="brand-strip reveal">
+    <div class="brand-pill">Fenty Beauty</div>
+    <div class="brand-pill">Dior Beauty</div>
+    <div class="brand-pill">Charlotte Tilbury</div>
+    <div class="brand-pill">Rhode</div>
+    <div class="brand-pill">Glossier</div>
+    <div class="brand-pill">NYX Cosmetics</div>
+    <div class="brand-pill">Maybelline</div>
+    <div class="brand-pill">Summer Fridays</div>
+    <div class="brand-pill">NARS</div>
+  </div>
+</section>
+
+<!-- BRAND SHELF -->
+<section class="section-wrap" id="brands" style="padding-top:2rem;">
+  <h2 class="section-title reveal">Touch a Gloss ✨</h2>
+  <p class="section-sub reveal">Tap any tube — see product details, shades & how it looks on her 💋</p>
+  <div class="brand-shelf reveal">
+
+    <div class="brand-card" onclick="openPopup(0)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1631214524020-3c69f3e0c3b9?w=400&q=85" alt="Fenty Gloss Bomb"/><div class="brand-shine"></div><div class="brand-badge">Bestseller</div></div>
+      <div class="brand-name">Fenty Beauty</div><div class="brand-product">Gloss Bomb Universal</div><div class="brand-price">₹1,850 · $22</div>
+      <div class="brand-dots"><div class="bdot" style="background:#FF2D78;"></div><div class="bdot" style="background:#FF9DC9;"></div><div class="bdot" style="background:#FFD700;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(1)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=85" alt="Charlotte Tilbury"/><div class="brand-shine"></div><div class="brand-badge">Luxury Pick</div></div>
+      <div class="brand-name">Charlotte Tilbury</div><div class="brand-product">Collagen Lip Bath</div><div class="brand-price">₹2,900 · $35</div>
+      <div class="brand-dots"><div class="bdot" style="background:#F5C6CB;"></div><div class="bdot" style="background:#FFB3D1;"></div><div class="bdot" style="background:#E88FA0;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(2)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1586495777744-4e6232bf0bea?w=400&q=85" alt="Dior Lip Glow"/><div class="brand-shine"></div><div class="brand-badge">Viral 🔥</div></div>
+      <div class="brand-name">Dior Beauty</div><div class="brand-product">Lip Glow Oil</div><div class="brand-price">₹3,600 · $40</div>
+      <div class="brand-dots"><div class="bdot" style="background:#D4A8FF;"></div><div class="bdot" style="background:#FF9DC9;"></div><div class="bdot" style="background:#FFE4B5;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(3)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400&q=85" alt="Rhode"/><div class="brand-shine"></div><div class="brand-badge">Gen Z Fave</div></div>
+      <div class="brand-name">Rhode</div><div class="brand-product">Peptide Lip Treatment</div><div class="brand-price">₹1,400 · $16</div>
+      <div class="brand-dots"><div class="bdot" style="background:#FDE8C8;"></div><div class="bdot" style="background:#F9BDA0;"></div><div class="bdot" style="background:#FFF0F5;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(4)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1599733589118-b7b3f8de7e9c?w=400&q=85" alt="NYX Butter"/><div class="brand-shine"></div><div class="brand-badge">Budget Queen</div></div>
+      <div class="brand-name">NYX Cosmetics</div><div class="brand-product">Butter Gloss</div><div class="brand-price">₹550 · $8</div>
+      <div class="brand-dots"><div class="bdot" style="background:#EF4444;"></div><div class="bdot" style="background:#FCA5A5;"></div><div class="bdot" style="background:#FBBF24;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(5)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&q=85" alt="Glossier"/><div class="brand-shine"></div><div class="brand-badge">Glass Lips</div></div>
+      <div class="brand-name">Glossier</div><div class="brand-product">Lip Gloss</div><div class="brand-price">₹1,750 · $20</div>
+      <div class="brand-dots"><div class="bdot" style="background:#fff;border-color:rgba(255,107,179,.5);"></div><div class="bdot" style="background:#FFB3D1;"></div><div class="bdot" style="background:#E0F2FE;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(6)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=85" alt="Maybelline"/><div class="brand-shine"></div><div class="brand-badge">40k Reviews ⭐</div></div>
+      <div class="brand-name">Maybelline</div><div class="brand-product">Lifter Gloss</div><div class="brand-price">₹420 · $10</div>
+      <div class="brand-dots"><div class="bdot" style="background:#FF2D78;"></div><div class="bdot" style="background:#F97316;"></div><div class="bdot" style="background:#A78BFA;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(7)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=400&q=85" alt="Summer Fridays"/><div class="brand-shine"></div><div class="brand-badge">Skincare Gloss</div></div>
+      <div class="brand-name">Summer Fridays</div><div class="brand-product">Lip Butter Balm</div><div class="brand-price">₹1,800 · $22</div>
+      <div class="brand-dots"><div class="bdot" style="background:#FDE68A;"></div><div class="bdot" style="background:#FCA5A5;"></div><div class="bdot" style="background:#FFF0F5;"></div></div>
+    </div>
+
+    <div class="brand-card" onclick="openPopup(8)">
+      <div class="brand-glass"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=85" alt="NARS"/><div class="brand-shine"></div><div class="brand-badge">Editorial</div></div>
+      <div class="brand-name">NARS</div><div class="brand-product">Afterglow Lip Shine</div><div class="brand-price">₹2,200 · $28</div>
+      <div class="brand-dots"><div class="bdot" style="background:#C084FC;"></div><div class="bdot" style="background:#F87171;"></div><div class="bdot" style="background:#818CF8;"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHADE GALLERY -->
+<section class="section-wrap" id="shades" style="background:radial-gradient(ellipse at 80% 50%,rgba(212,168,255,.07) 0%,transparent 60%);">
+  <h2 class="section-title reveal">Find Your Shade 💄</h2>
+  <p class="section-sub reveal">Hover to discover the brand — tap to see it applied</p>
+  <div class="shades-grid reveal">
+    <div class="shade-card" onclick="openPopup(0)"><div class="shade-ribbon">Hot Girl</div><img src="https://images.unsplash.com/photo-1631214524020-3c69f3e0c3b9?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Fenty Glow</div><div class="shade-brand">Fenty Beauty · ₹1,850</div></div></div>
+    <div class="shade-card" onclick="openPopup(2)"><div class="shade-ribbon">Viral</div><img src="https://images.unsplash.com/photo-1586495777744-4e6232bf0bea?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Cherry Oil</div><div class="shade-brand">Dior · ₹3,600</div></div></div>
+    <div class="shade-card" onclick="openPopup(1)"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Pillow Talk</div><div class="shade-brand">Charlotte Tilbury · ₹2,900</div></div></div>
+    <div class="shade-card" onclick="openPopup(3)"><div class="shade-ribbon">✨ Celeb Pick</div><img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Glazed Donut</div><div class="shade-brand">Rhode · ₹1,400</div></div></div>
+    <div class="shade-card" onclick="openPopup(4)"><img src="https://images.unsplash.com/photo-1599733589118-b7b3f8de7e9c?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Butter Cake</div><div class="shade-brand">NYX · ₹550</div></div></div>
+    <div class="shade-card" onclick="openPopup(5)"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&q=80" alt=""/><div class="shade-overlay"><div class="shade-name">Glass Clear</div><div class="shade-brand">Glossier · ₹1,750</div></div></div>
+  </div>
+</section>
+
+<!-- TRY ON -->
+<section class="section-wrap" id="tryon">
+  <h2 class="section-title reveal">See Her Glow Up 💋</h2>
+  <p class="section-sub reveal">Pick a brand shade — watch the vibe shift</p>
+  <div class="tryon-wrap reveal">
+    <img id="girlMain" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=700&q=85" alt=""/>
+    <div class="tryon-label" id="tryonLabel">✨ Pick a brand shade below!</div>
+  </div>
+  <div class="color-row reveal">
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#ff8fb1,#FF2D78,#9b1149);" title="Fenty" onclick="switchLook(0,'Fenty Gloss Bomb — main character era 🍒',this)"><div class="c-opt-label">Fenty</div></div>
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#f5c6cb,#E88FA0,#c06070);" title="Charlotte" onclick="switchLook(1,'Charlotte Tilbury — juicy & collagen-plumped 🌸',this)"><div class="c-opt-label">CT</div></div>
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#e8d5ff,#D4A8FF,#7c3aed);" title="Dior" onclick="switchLook(2,'Dior Lip Glow Oil — adapts to YOUR lip tone 💜',this)"><div class="c-opt-label">Dior</div></div>
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#fff8d6,#FDE8C8,#c9a06a);" title="Rhode" onclick="switchLook(3,'Rhode Peptide Lip — glazed donut activated ✨',this)"><div class="c-opt-label">Rhode</div></div>
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#fca5a5,#EF4444,#7f1d1d);" title="NYX" onclick="switchLook(4,'NYX Butter Gloss — smooth, buttery, iconic 🍓',this)"><div class="c-opt-label">NYX</div></div>
+    <div class="c-opt" style="background:radial-gradient(circle at 35% 35%,#f0f9ff,#E0F2FE,#7dd3fc);" title="Glossier" onclick="switchLook(5,'Glossier Lip Gloss — effortless glass pout 👑',this)"><div class="c-opt-label">Glossier</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-wrap" id="vibes">
+  <h2 class="section-title reveal">Gloss Girl Reviews 💬</h2>
+  <p class="section-sub reveal">Real baddies. Real opinions. All 5 stars.</p>
+  <div class="vibes-grid reveal">
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"Fenty Gloss Bomb is literally my whole personality. I put it on and feel like the main character every single time. Bought 3 backups."</div><div class="vibe-author"><div class="vibe-avatar">💅</div><div><div class="vibe-name">Aria S. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@ariaglosses · Amazon India</div></div></div></div>
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"Rhode Peptide Lip had me looking like Hailey Bieber. The shine is unreal, smells incredible and feels like a cloud."</div><div class="vibe-author"><div class="vibe-avatar">✨</div><div><div class="vibe-name">Zara K. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@zarabeauty · Sephora</div></div></div></div>
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"Charlotte Tilbury Collagen Lip Bath is THE SHINIEST gloss I have put on my face. Girlies were asking all day. WORTH IT."</div><div class="vibe-author"><div class="vibe-avatar">🩷</div><div><div class="vibe-name">Priya M. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@priyavibes · Nykaa</div></div></div></div>
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"Maybelline Lifter Gloss for ₹420?? It rivals everything 10x the price. Not a drill. This is Amazon India's biggest steal."</div><div class="vibe-author"><div class="vibe-avatar">🌟</div><div><div class="vibe-name">Sneha R. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@snehaglow · Flipkart</div></div></div></div>
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"Dior Lip Glow Oil is my forever situationship. It adapts to MY lip tone for a custom glow. Worth absolutely every rupee."</div><div class="vibe-author"><div class="vibe-avatar">💋</div><div><div class="vibe-name">Tara V. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@taravibecheck · Sephora</div></div></div></div>
+    <div class="vibe-card"><div class="vibe-stars">★★★★★</div><div class="vibe-text">"NYX Butter Gloss in Crème Brûlée is my everything. Just ₹550 from Flipkart and I get more compliments than wearing anything designer."</div><div class="vibe-author"><div class="vibe-avatar">🎀</div><div><div class="vibe-name">Mia P. <span class="verified">✔ Verified</span></div><div class="vibe-handle">@miaglossera · Myntra</div></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Gloss Girl</div>
+  <p>✦ Fenty · Dior · Charlotte Tilbury · Rhode · Glossier · NYX · Maybelline · Summer Fridays · NARS ✦</p>
+  <p style="margin-top:.5rem;">Made with 💋 for the baddies · Prices from Amazon, Flipkart, Sephora & Nykaa</p>
+</footer>
+
+<script>
+const glossDB=[
+  {name:"Gloss Bomb Universal",brand:"Fenty Beauty",badge:"#1 Bestseller 🍒",price:"₹1,850 / $22",rating:"⭐ 4.8 · 1M+ loves on Sephora",where:"Amazon India · Nykaa · Sephora",desc:"The OG gloss that started it all. Shea butter formula gives ultra-shiny non-sticky finish with a honey-vanilla scent. Works for ALL skin tones. 8 shades from sheer iridescent to bold. Makeup artists' ride-or-die.",img:"https://images.unsplash.com/photo-1631214524020-3c69f3e0c3b9?w=450&q=85",girl:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=85",shades:["#FF2D78","#FF9DC9","#FFD700","#C0004A","#E8D5FF","#FF6BB3"]},
+  {name:"Collagen Lip Bath",brand:"Charlotte Tilbury",badge:"Shiniest Gloss Ever 🌸",price:"₹2,900 / $35",rating:"⭐ 4.9 · Editor's Choice",where:"Sephora · Nykaa · Amazon",desc:"Marine collagen + coconut oil + mustard-sprout extract in that iconic heart-tipped wand. Gives the fullest, juiciest, most luminous pout ever. 5 shades, all pink, all perfect. Wildly underrated.",img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=450&q=85",girl:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=85",shades:["#F5C6CB","#FFB3D1","#E88FA0","#C06070","#FFD6E0"]},
+  {name:"Lip Glow Oil",brand:"Dior Beauty",badge:"Viral 🔥 Luxury Pick",price:"₹3,600 / $40",rating:"⭐ 4.9 · 1,000+ on Nordstrom",where:"Sephora · Amazon · Nykaa Premium",desc:"Cherry oil infused gloss-oil hybrid that ADAPTS to your natural lip tone. Hyaluronic acid plumps. Minty fresh scent. Glass-skin-but-make-it-lips formula. 21 stunning shades.",img:"https://images.unsplash.com/photo-1586495777744-4e6232bf0bea?w=450&q=85",girl:"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=600&q=85",shades:["#D4A8FF","#FF9DC9","#FFE4B5","#FF2D78","#F9BDA0","#C084FC"]},
+  {name:"Peptide Lip Treatment",brand:"Rhode",badge:"Gen Z It-Girl 💅",price:"₹1,400 / $16",rating:"⭐ 4.8 · Hailey Bieber's brand",where:"Rhode.com · Amazon · Sephora",desc:"Hailey Bieber's peptide-powered glossy balm. Shea butter + peptides = glazed donut lips all day. Incredibly hydrating, glass-like shine, feels like a cloud. The original 'glazed donut' look creator.",img:"https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=450&q=85",girl:"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=85",shades:["#FDE8C8","#F9BDA0","#FFF0F5","#FFD6E0","#FECACA"]},
+  {name:"Butter Gloss",brand:"NYX Cosmetics",badge:"Budget Queen 👑",price:"₹550 / $8",rating:"⭐ 4.7 · Cult Classic",where:"Flipkart · Amazon India · Myntra · Nykaa",desc:"The OG drugstore bestie — available literally everywhere in India. Creamy, buttery texture, soft-shine finish. Non-sticky, non-drying, smells like dessert. 30+ shades. Absolute steal.",img:"https://images.unsplash.com/photo-1599733589118-b7b3f8de7e9c?w=450&q=85",girl:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=85",shades:["#EF4444","#FCA5A5","#FBBF24","#FF2D78","#C084FC","#FFB3D1"]},
+  {name:"Lip Gloss",brand:"Glossier",badge:"Glass Pout 💎",price:"₹1,750 / $20",rating:"⭐ 4.7 · Effortless Cool",where:"Glossier.com · Sephora · Amazon",desc:"Crystal-clear glass-like shine with a soft cushiony feel. Jojoba oil prevents clumping. Choose clear, holographic, or red tint. The 'no makeup makeup' gloss. Definition of effortless cool.",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=450&q=85",girl:"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=600&q=85",shades:["#ffffff","#FFB3D1","#E0F2FE","#FF2D78","#F9BDA0"]},
+  {name:"Lifter Gloss",brand:"Maybelline",badge:"40K Reviews ⭐",price:"₹420 / $10",rating:"⭐ 4.8 · Amazon India #1",where:"Amazon · Flipkart · Big Bazaar · Nykaa",desc:"Nearly 40,000 five-star reviews on Amazon India. Hyaluronic acid keeps lips soft, plump and mirror-shiny. Vitamin E formula. The best drugstore gloss that rivals any luxury pick. India's favourite affordable gloss.",img:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=450&q=85",girl:"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=85",shades:["#FF2D78","#F97316","#A78BFA","#EF4444","#FCA5A5","#FFE4B5"]},
+  {name:"Lip Butter Balm",brand:"Summer Fridays",badge:"Skincare Hybrid 🍋",price:"₹1,800 / $22",rating:"⭐ 4.8 · Clean Beauty Pick",where:"Sephora · Amazon",desc:"Smooth, glossy, not at all heavy. Vitamin E and raspberry seed oil keep lips soft for hours. Clean, vegan formula. Serious shine with a hydrating finish. Goes on like a dream, stays on like gloss.",img:"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=450&q=85",girl:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=85",shades:["#FDE68A","#FCA5A5","#FFF0F5","#F9BDA0","#FFD6E0"]},
+  {name:"Afterglow Lip Shine",brand:"NARS",badge:"Editorial Fave 📸",price:"₹2,200 / $28",rating:"⭐ 4.7 · MUA Loved",where:"Sephora · Nykaa · Amazon",desc:"Glossy sheer color that melts into lips. Makeup artists' favourite for the glass lacquer effect. Rich pigment, featherlight formula. Luminous finish that photographs beautifully. Every shade is a serve.",img:"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=450&q=85",girl:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=85",shades:["#C084FC","#F87171","#818CF8","#FF2D78","#FFB3D1"]}
+];
+
+const girlImgs=["https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=700&q=85","https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=85","https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=700&q=85","https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=85","https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=700&q=85","https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=700&q=85"];
+
+/* CURSOR */
+const cursor=document.getElementById('cursor'),trail=document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';maybeTrail(mx,my);});
+setInterval(()=>{tx+=(mx-tx)*.14;ty+=(my-ty)*.14;trail.style.left=tx+'px';trail.style.top=ty+'px';},16);
+document.querySelectorAll('button,a,.brand-card,.float-gloss,.shade-card,.c-opt,.brand-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.4)';cursor.style.background='radial-gradient(circle,#FFD700,#FF2D78)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor.style.background='radial-gradient(circle,#FF2D78,#FF6BB3)';});
+});
+let lastT=0;
+function maybeTrail(x,y){const now=Date.now();if(now-lastT<70)return;lastT=now;const emojis=['✨','💋','🌸','⭐','💗','🌟','💖','🫧'];const p=document.createElement('div');p.className='sparkle';p.innerText=emojis[Math.floor(Math.random()*emojis.length)];p.style.cssText=`left:${x+(Math.random()-.5)*16}px;top:${y+(Math.random()-.5)*16}px;font-size:.85rem;`;document.body.appendChild(p);setTimeout(()=>p.remove(),700);}
+
+document.addEventListener('click',e=>{for(let i=0;i<7;i++){const sp=document.createElement('div');sp.className='sparkle';const em=['💋','✨','🌸','💗','⭐','🌟','💖','🎀'];sp.innerText=em[Math.floor(Math.random()*em.length)];sp.style.cssText=`left:${e.clientX+(Math.random()-.5)*65}px;top:${e.clientY+(Math.random()-.5)*65}px;font-size:${.7+Math.random()*.8}rem;`;document.body.appendChild(sp);setTimeout(()=>sp.remove(),700);}});
+
+/* CANVAS PARTICLES */
+const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');
+let pts=[];
+function resizeC(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeC();window.addEventListener('resize',resizeC);
+for(let i=0;i<90;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*2+.4,dx:(Math.random()-.5)*.45,dy:(Math.random()-.5)*.45,a:Math.random()*.5+.08,c:Math.random()<.5?'#FF2D78':'#D4A8FF'});
+function drawPts(){ctx.clearRect(0,0,canvas.width,canvas.height);pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=p.a;ctx.fill();p.x+=p.dx;p.y+=p.dy;if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;});ctx.globalAlpha=1;requestAnimationFrame(drawPts);}
+drawPts();
+
+/* POPUP */
+function openPopup(idx){
+  const g=glossDB[idx];
+  document.getElementById('popupImg').src=g.img;
+  document.getElementById('popupGirl').src=g.girl;
+  document.getElementById('popupBadge').innerText=g.badge;
+  document.getElementById('popupBrand').innerText=g.brand;
+  document.getElementById('popupName').innerText=g.name;
+  document.getElementById('popupPrice').innerText=g.price;
+  document.getElementById('popupRating').innerText=g.rating;
+  document.getElementById('popupDesc').innerText=g.desc;
+  document.getElementById('popupWhere').innerText=g.where;
+  const sh=document.getElementById('popupShades');sh.innerHTML='';
+  g.shades.forEach((s,i)=>{const d=document.createElement('div');d.className='popup-shade'+(i===0?' active':'');d.style.background=`radial-gradient(circle at 35% 35%,${s}bb,${s},${s}ee)`;d.onclick=()=>{document.querySelectorAll('.popup-shade').forEach(x=>x.classList.remove('active'));d.classList.add('active');};sh.appendChild(d);});
+  document.getElementById('glossPopup').classList.add('show');document.body.style.overflow='hidden';
+}
+function closePopup(){document.getElementById('glossPopup').classList.remove('show');document.body.style.overflow='';}
+document.getElementById('popupClose').onclick=closePopup;
+document.getElementById('glossPopup').onclick=e=>{if(e.target===document.getElementById('glossPopup'))closePopup();};
+
+/* TRY ON */
+function switchLook(idx,label,el){
+  document.querySelectorAll('.c-opt').forEach(x=>x.classList.remove('picked'));el.classList.add('picked');
+  const img=document.getElementById('girlMain');img.style.opacity='0';img.style.transform='scale(1.04)';
+  setTimeout(()=>{img.src=girlImgs[idx];img.style.opacity='1';img.style.transform='scale(1)';},280);
+  document.getElementById('tryonLabel').innerText=label;
+}
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70);});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* 3D TILT */
+document.querySelectorAll('.brand-card,.shade-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(550px) rotateY(${x*20}deg) rotateX(${-y*13}deg) translateY(-18px) scale(1.05)`;});
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ============ PORTAL ENTRANCE ============ */
+function triggerPortal(e){
+  e.preventDefault();
+  const portal=document.getElementById('portal');
+  portal.style.display='block';
+  document.body.style.overflow='hidden';
+
+  // Setup portal canvas
+  const pc=document.getElementById('portalCanvas');
+  pc.width=window.innerWidth; pc.height=window.innerHeight;
+  const pctx=pc.getContext('2d');
+
+  // Particles for the portal
+  const W=pc.width, H=pc.height;
+  let particles=[], rings=[], angle=0, frame=0;
+
+  // Create swirling ring particles
+  for(let i=0;i<220;i++){
+    const theta=Math.random()*Math.PI*2;
+    const r=Math.random()*Math.min(W,H)*.55+30;
+    particles.push({
+      x:W/2+Math.cos(theta)*r, y:H/2+Math.sin(theta)*r,
+      vx:(Math.random()-.5)*4, vy:(Math.random()-.5)*4,
+      r:Math.random()*3+.5,
+      color:['#FF2D78','#FF6BB3','#FFD700','#D4A8FF','#fff','#FFB3D1','#C084FC'][Math.floor(Math.random()*7)],
+      alpha:Math.random()*.8+.2,
+      spin:Math.random()*Math.PI*2,
+      spinSpeed:(Math.random()-.5)*.15,
+      orbitR:r, orbitTheta:theta,
+      orbitSpeed:(Math.random()-.5)*.04
+    });
+  }
+
+  // Floating gloss images
+  const imgs=document.querySelectorAll('.portal-gloss');
+  const positions=[
+    {x:W*.15,y:H*.2},{x:W*.82,y:H*.15},{x:W*.08,y:H*.65},
+    {x:W*.88,y:H*.7},{x:W*.5,y:H*.08},{x:W*.5,y:H*.88}
+  ];
+  imgs.forEach((img,i)=>{
+    const pos=positions[i]||{x:Math.random()*W,y:Math.random()*H};
+    img.style.left=pos.x+'px'; img.style.top=pos.y+'px';
+    img.style.transform='translate(-50%,-50%) rotate('+(Math.random()*40-20)+'deg) scale(0)';
+    img.style.transition=`opacity .5s ${.2+i*.1}s ease, transform .8s ${.2+i*.1}s cubic-bezier(.34,1.56,.64,1)`;
+    img.style.boxShadow='0 0 30px rgba(255,45,120,.6), 0 0 60px rgba(212,168,255,.3)';
+    img.style.filter='saturate(1.4) brightness(1.1)';
+    setTimeout(()=>{ img.style.opacity='1'; img.style.transform='translate(-50%,-50%) rotate('+(Math.random()*20-10)+'deg) scale(1)'; },50);
+  });
+
+  // Animate images orbiting slowly
+  let imgAngle=0;
+  const imgOrbit=setInterval(()=>{
+    imgAngle+=.008;
+    imgs.forEach((img,i)=>{
+      if(parseFloat(img.style.opacity||0)<.5) return;
+      const base=positions[i]||{x:W/2,y:H/2};
+      const dist=60+i*10;
+      const speed=.006*(i%2===0?1:-1);
+      const ox=Math.cos(imgAngle*speed*10+i)*dist*.3;
+      const oy=Math.sin(imgAngle*speed*10+i)*dist*.2;
+      img.style.left=(base.x+ox)+'px';
+      img.style.top=(base.y+oy)+'px';
+      img.style.transform=`translate(-50%,-50%) rotate(${Math.sin(imgAngle+i)*(12)}deg) scale(1)`;
+    });
+  },16);
+
+  // Canvas animation loop
+  function drawPortal(){
+    if(!document.getElementById('portal')||portal.style.display==='none') return;
+    frame++;
+    pctx.fillStyle='rgba(10,0,8,.18)';
+    pctx.fillRect(0,0,W,H);
+
+    // Pulsing central glow rings
+    for(let r=0;r<5;r++){
+      const rad=80+r*60+Math.sin(frame*.04+r)*20;
+      const grad=pctx.createRadialGradient(W/2,H/2,0,W/2,H/2,rad);
+      const alpha=.08-r*.012+Math.sin(frame*.06)*0.03;
+      grad.addColorStop(0,`rgba(255,45,120,${alpha})`);
+      grad.addColorStop(.5,`rgba(212,168,255,${alpha*.6})`);
+      grad.addColorStop(1,'transparent');
+      pctx.beginPath(); pctx.arc(W/2,H/2,rad,0,Math.PI*2);
+      pctx.fillStyle=grad; pctx.fill();
+    }
+
+    // Draw pulsing solid rings
+    for(let r=0;r<4;r++){
+      const rad=60+r*80+Math.sin(frame*.05+r*1.2)*15;
+      pctx.beginPath(); pctx.arc(W/2,H/2,rad,0,Math.PI*2);
+      pctx.strokeStyle=`rgba(255,45,120,${.15+Math.sin(frame*.08+r)*.08})`;
+      pctx.lineWidth=1.5; pctx.stroke();
+    }
+
+    // Orbit particles
+    particles.forEach(p=>{
+      p.orbitTheta+=p.orbitSpeed;
+      const targetX=W/2+Math.cos(p.orbitTheta)*p.orbitR;
+      const targetY=H/2+Math.sin(p.orbitTheta)*p.orbitR;
+      p.x+=(targetX-p.x)*.08+p.vx*.1;
+      p.y+=(targetY-p.y)*.08+p.vy*.1;
+      p.spin+=p.spinSpeed;
+      const pulse=Math.sin(frame*.06+p.orbitTheta)*0.4+0.6;
+      pctx.save();
+      pctx.globalAlpha=p.alpha*pulse;
+      pctx.fillStyle=p.color;
+      pctx.shadowBlur=8; pctx.shadowColor=p.color;
+      pctx.beginPath(); pctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);
+      pctx.fill(); pctx.restore();
+    });
+
+    // Shooting sparkle lines from center
+    if(frame%3===0){
+      const theta=Math.random()*Math.PI*2;
+      const len=Math.random()*80+40;
+      pctx.save();
+      pctx.strokeStyle=['#FF2D78','#FFD700','#D4A8FF','#fff'][Math.floor(Math.random()*4)];
+      pctx.lineWidth=1; pctx.globalAlpha=.6;
+      pctx.beginPath();
+      pctx.moveTo(W/2,H/2);
+      pctx.lineTo(W/2+Math.cos(theta)*len,H/2+Math.sin(theta)*len);
+      pctx.stroke(); pctx.restore();
+    }
+
+    // Central starburst
+    pctx.save();
+    pctx.translate(W/2,H/2);
+    pctx.rotate(frame*.012);
+    for(let i=0;i<12;i++){
+      pctx.rotate(Math.PI/6);
+      const len=25+Math.sin(frame*.08+i)*(15);
+      pctx.strokeStyle=i%2===0?'rgba(255,45,120,.35)':'rgba(212,168,255,.25)';
+      pctx.lineWidth=1;
+      pctx.beginPath(); pctx.moveTo(0,0); pctx.lineTo(0,-len); pctx.stroke();
+    }
+    pctx.restore();
+
+    requestAnimationFrame(drawPortal);
+  }
+  drawPortal();
+
+  // Flash sequence for text
+  setTimeout(()=>{ document.getElementById('pt1').style.opacity='1'; document.getElementById('pt1').style.transform='scale(1) rotate(0deg)'; },300);
+  setTimeout(()=>{ document.getElementById('pt2').style.opacity='1'; document.getElementById('pt2').style.transform='translateY(0) scale(1)'; },500);
+  setTimeout(()=>{ document.getElementById('pt3').style.opacity='1'; document.getElementById('pt3').style.transform='translateY(0)'; },700);
+  setTimeout(()=>{ document.getElementById('pt4').style.opacity='1'; },1100);
+
+  // Screen flash shockwave effect
+  setTimeout(()=>{
+    const flash=document.createElement('div');
+    flash.style.cssText='position:fixed;inset:0;background:rgba(255,45,120,.6);z-index:3;pointer-events:none;animation:flash-out .5s ease forwards;';
+    const fStyle=document.createElement('style');
+    fStyle.textContent='@keyframes flash-out{from{opacity:1}to{opacity:0}}';
+    document.head.appendChild(fStyle);
+    portal.appendChild(flash);
+    setTimeout(()=>flash.remove(),500);
+  },200);
+
+  // Big emoji rain
+  const rainEmojis=['💋','✨','🌸','💖','⭐','💄','🌟','💅','🎀','🫧','💗','👑'];
+  let rainCount=0;
+  const rainInterval=setInterval(()=>{
+    if(rainCount>80){clearInterval(rainInterval);return;}
+    rainCount++;
+    const drop=document.createElement('div');
+    drop.innerText=rainEmojis[Math.floor(Math.random()*rainEmojis.length)];
+    drop.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-40px;font-size:${1+Math.random()*1.8}rem;z-index:4;pointer-events:none;animation:rain-fall ${1.5+Math.random()*2}s ease-in forwards;`;
+    const rs=document.createElement('style');
+    rs.textContent=`@keyframes rain-fall{from{transform:translateY(0) rotate(0deg);opacity:1}to{transform:translateY(110vh) rotate(${Math.random()*720-360}deg);opacity:0}}`;
+    document.head.appendChild(rs);
+    portal.appendChild(drop);
+    setTimeout(()=>drop.remove(),3500);
+  },50);
+
+  // Neon text glitch flicker
+  let glitchCount=0;
+  const glitch=setInterval(()=>{
+    if(glitchCount++>8){clearInterval(glitch);return;}
+    const pt2=document.getElementById('pt2');
+    pt2.style.transform='translateY(0) scale(1) skewX('+(Math.random()*8-4)+'deg)';
+    pt2.style.textShadow=`${Math.random()*10-5}px 0 #FF2D78, ${Math.random()*10-5}px 0 #D4A8FF`;
+    setTimeout(()=>{pt2.style.transform='translateY(0) scale(1) skewX(0deg)';pt2.style.textShadow='none';},80);
+  },200);
+
+  // Close portal after 3.2s and scroll to brands
+  setTimeout(()=>{
+    clearInterval(imgOrbit);
+    portal.style.transition='opacity .7s ease';
+    portal.style.opacity='0';
+    setTimeout(()=>{
+      portal.style.display='none';
+      portal.style.opacity='1';
+      portal.style.transition='';
+      document.body.style.overflow='';
+      // Reset images
+      imgs.forEach(img=>{ img.style.opacity='0'; img.style.transform='translate(-50%,-50%) scale(0)'; });
+      document.getElementById('pt1').style.opacity='0'; document.getElementById('pt1').style.transform='scale(.4) rotate(-10deg)';
+      document.getElementById('pt2').style.opacity='0'; document.getElementById('pt2').style.transform='translateY(60px) scale(.6)';
+      document.getElementById('pt3').style.opacity='0'; document.getElementById('pt3').style.transform='translateY(30px)';
+      document.getElementById('pt4').style.opacity='0';
+      document.getElementById('brands').scrollIntoView({behavior:'smooth'});
+    },700);
+  },3200);
+}
+</script>
+</body>
+</html>
